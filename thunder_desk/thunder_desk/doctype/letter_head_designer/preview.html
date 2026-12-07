@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body { margin: 0; padding: 12px; background: #f1f5f9; font: 13px/1.6 Arial, sans-serif; }
+        main {
+            box-sizing: border-box;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            max-width: 210mm;
+            aspect-ratio: 210 / 297;
+            margin: 0 auto;
+            background: #fff;
+            box-shadow: 0 1px 6px #cbd5e1;
+        }
+        main .td-lh-watermark { position: absolute; }
+        article { flex: 1; position: relative; padding: 30px 24px; white-space: pre-line; color: #475569; }
+        article[hidden] { display: block; visibility: hidden; }
+    </style>
+</head>
+<body>
+    <main>
+        {{ header }}
+        <article hidden></article>
+        {{ footer }}
+    </main>
+</body>
+</html>

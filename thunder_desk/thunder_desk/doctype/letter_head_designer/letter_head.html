@@ -1,0 +1,134 @@
+{% macro logo_image() -%}
+    {% if logo %}
+        <img class="td-lh-logo" src="{{ logo }}" alt=""
+             style="max-width: {{ logo_size }}px; max-height: {{ logo_size }}px">
+    {% endif %}
+{%- endmacro %}
+
+{% macro company_names() -%}
+    <div class="td-lh-name" lang="en">{{ company_name_en }}</div>
+    {% if company_name_ar %}
+        <div class="td-lh-arabic" dir="rtl" lang="ar">{{ company_name_ar }}</div>
+    {% endif %}
+    {{ company_tagline() }}
+{%- endmacro %}
+
+{% macro company_tagline() -%}
+    {% if tagline %}<div class="td-lh-tagline">{{ tagline }}</div>{% endif %}
+{%- endmacro %}
+
+{% macro registration(arabic=false) -%}
+    {% if vat_number %}
+        <div>{{ "الرقم الضريبي" if arabic else "VAT No." }}: <strong dir="ltr">{{ vat_number }}</strong></div>
+    {% endif %}
+    {% if cr_number %}
+        <div>{{ "السجل التجاري" if arabic else "CR No." }}: <strong dir="ltr">{{ cr_number }}</strong></div>
+    {% endif %}
+{%- endmacro %}
+
+{% macro contact() -%}
+    {% for item in (phone, email, website) if item %}
+        <div>{{ item }}</div>
+    {% endfor %}
+{%- endmacro %}
+
+{% macro address() -%}
+    {% if company_address %}<div class="td-lh-address">{{ company_address }}</div>{% endif %}
+{%- endmacro %}
+
+{% macro header(include_styles=true) -%}
+    {% if include_styles %}<style type="text/css">{% include "letter_head.css" %}</style>{% endif %}
+    {% if watermark_opacity %}
+        <div class="td-lh-watermark" aria-hidden="true">
+            <img src="{{ logo }}" alt="" style="opacity: {{ watermark_opacity }}">
+        </div>
+    {% endif %}
+    <div class="td-lh td-lh-{{ style }} td-lh-header" dir="ltr">
+        {% if style == "classic" %}
+            <div class="td-lh-row">
+                <div class="td-lh-cell td-lh-identity">
+                    <div class="td-lh-name" lang="en">{{ company_name_en }}</div>
+                    {{ company_tagline() }}
+                    {{ registration() }}
+                </div>
+                {% if logo %}<div class="td-lh-cell td-lh-logo-cell">{{ logo_image() }}</div>{% endif %}
+                <div class="td-lh-cell td-lh-details" dir="rtl" lang="ar">
+                    {% if company_name_ar %}<div class="td-lh-arabic">{{ company_name_ar }}</div>{% endif %}
+                    {{ registration(true) }}
+                </div>
+            </div>
+            {{ address() }}
+        {% elif style == "tally" %}
+            {{ logo_image() }}
+            {{ company_names() }}
+            {{ address() }}
+            {% if phone or email %}
+                <div class="td-lh-tally-contact">{{ (phone, email) | select | join(" · ") }}</div>
+            {% endif %}
+            {% if vat_number or cr_number %}
+                <div class="td-lh-tally-registration">{{ registration() }}</div>
+            {% endif %}
+        {% elif style in ("framed", "centered-crest") %}
+            {{ logo_image() }}
+            {{ company_names() }}
+            {{ address() }}
+            {{ registration() }}
+        {% elif style == "split-banner" %}
+            <div class="td-lh-row">
+                <div class="td-lh-cell td-lh-identity">
+                    {{ logo_image() }}
+                    <div class="td-lh-names">{{ company_names() }}</div>
+                </div>
+                <div class="td-lh-cell td-lh-details">
+                    {{ address() }}
+                    {{ contact() }}
+                </div>
+            </div>
+        {% else %}
+            <div class="td-lh-row">
+                <div class="td-lh-cell td-lh-identity">
+                    {% if logo %}{{ logo_image() }}{% endif %}
+                    <div class="td-lh-names">
+                        {{ company_names() }}
+                        {% if style == "ribbon" %}{{ address() }}{{ registration() }}{% endif %}
+                    </div>
+                </div>
+                <div class="td-lh-cell td-lh-details">
+                    {% if style == "minimal" %}{{ address() }}{% endif %}
+                    {% if style != "ribbon" %}{{ registration() }}{% endif %}
+                    {% if style != "minimal" %}{{ contact() }}{% endif %}
+                </div>
+            </div>
+        {% endif %}
+        {% if style == "minimal" or style == "dark" %}
+            <div class="td-lh-band" aria-hidden="true"></div>
+        {% endif %}
+    </div>
+{%- endmacro %}
+
+{% macro footer() -%}
+    <div class="td-lh td-lh-{{ style }} td-lh-footer" dir="ltr">
+        {% if style == "minimal" or style == "dark" %}
+            <div class="td-lh-band" aria-hidden="true"></div>
+        {% endif %}
+        {% if style == "tally" %}
+            {{ (company_name_en, website) | select | join(" · ") }}
+        {% else %}
+            <div class="td-lh-row">
+                {% if style in ("minimal", "split-banner") %}
+                    <div class="td-lh-cell">{{ registration() }}</div>
+                {% endif %}
+                <div class="td-lh-cell">
+                    {% if style in ("classic", "framed", "centered-crest") %}
+                        <div>{{ company_name_en }}</div>
+                        {% if company_name_ar %}<div dir="rtl" lang="ar">{{ company_name_ar }}</div>{% endif %}
+                    {% endif %}
+                    {{ address() }}
+                </div>
+                <div class="td-lh-cell td-lh-details">
+                    {{ (phone, email, website) | select | join("  •  ") }}
+                </div>
+            </div>
+        {% endif %}
+    </div>
+{%- endmacro %}

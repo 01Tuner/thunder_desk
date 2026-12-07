@@ -9,26 +9,30 @@ def get_arabic_translation(text):
 	if not text:
 		return ""
 	
-	try:
-		url = "https://translate.googleapis.com/translate_a/single"
-		params = {
-			"client": "gtx",
-			"sl": "auto",
-			"tl": "ar",
-			"dt": "t",
-			"q": text
-		}
-		response = requests.get(url, params=params)
-		if response.status_code == 200:
-			result = response.json()
-			# Result format: [[['translated_text', 'original_text', ...], ...], ...]
-			if result and result[0] and result[0][0] and result[0][0][0]:
-				return result[0][0][0]
-	except Exception as e:
-		frappe.log_error(message=str(e), title="Thunder Desk Translation Error")
-	
-	return ""
+	url = "https://translate.googleapis.com/translate_a/single"
+	headers = {
+		"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
+	}
+	clients = ["dict-chrome-ex", "gtx"]
 
+	for client in clients:
+		try:
+			params = {
+				"client": client,
+				"sl": "auto",
+				"tl": "ar",
+				"dt": "t",
+				"q": text
+			}
+			response = requests.get(url, params=params, headers=headers, timeout=5)
+			if response.status_code == 200:
+				result = response.json()
+				# Result format: [[['translated_text', 'original_text', ...], ...], ...]
+				if result and result[0] and result[0][0] and result[0][0][0]:
+					return result[0][0][0]
+		except Exception as e:
+			frappe.log_error(message=str(e), title=f"Thunder Desk Translation Error ({client})")
+	
 	return ""
 
 def update_item_selling_price(doc, method=None):

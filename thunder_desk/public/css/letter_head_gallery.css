@@ -1,0 +1,79 @@
+.thunder-letter-head-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 152px), 1fr));
+    gap: 10px;
+    margin: 2px 0 12px;
+}
+
+.thunder-letter-head-gallery .template-card {
+    position: relative;
+    min-width: 0;
+    padding: 8px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md, 8px);
+    background: var(--card-bg, var(--fg-color));
+}
+
+.thunder-letter-head-gallery .template-card:hover {
+    border-color: var(--text-muted);
+}
+
+.thunder-letter-head-gallery .template-card:focus-within,
+.thunder-letter-head-gallery .template-card:has([aria-pressed="true"]) {
+    border-color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.thunder-letter-head-gallery .template-card button {
+    display: block;
+    width: 100%;
+    margin-top: 7px;
+    padding: 2px;
+    border: 0;
+    background: transparent;
+    color: var(--text-color);
+    text-align: center;
+    font: inherit;
+    font-size: var(--text-sm, 12px);
+    line-height: 1.4;
+}
+
+.thunder-letter-head-gallery .template-card button::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+}
+
+.thunder-letter-head-gallery button[aria-pressed="true"] {
+    font-weight: 650;
+}
+
+.thunder-letter-head-gallery .template-thumbnail {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100px;
+    overflow: hidden;
+    border-radius: 5px;
+    background: var(--control-bg, #f1f5f9);
+}
+
+.thunder-letter-head-gallery .template-sheet {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    width: 595px;
+    height: 420px;
+    background: white;
+    box-shadow: 0 0 5px #94a3b8;
+    zoom: 0.22;
+}
+
+.thunder-letter-head-gallery .template-paper-body {
+    flex: 1;
+    margin: 32px 24px;
+    background:
+        linear-gradient(#dce4ee 0 100%) left top / 42% 4px no-repeat,
+        linear-gradient(#e6edf4 0 100%) left 18px / 70% 3px no-repeat,
+        linear-gradient(#e6edf4 0 100%) left 29px / 62% 3px no-repeat;
+}

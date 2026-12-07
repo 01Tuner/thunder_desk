@@ -11,6 +11,7 @@
         return;
     }
     window.__THUNDER_DESK_PWA_INITIALIZED__ = true;
+    console.log('[PWA] Thunder Desk Controller initialized');
 
     // 1. Ensure PWA Head Tags (Manifest, Theme Color, Apple Icons)
     function ensurePwaHeadTags() {

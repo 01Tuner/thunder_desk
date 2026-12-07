@@ -145,6 +145,12 @@ after_migrate = "thunder_desk.install.after_migrate"
 # Hook on document methods and events
 
 doc_events = {
+    "Letter Head": {
+        "before_insert": (
+            "thunder_desk.thunder_desk.doctype.letter_head_designer."
+            "letter_head_designer.keep_designer_header_in_html"
+        )
+    },
 	"Company": {
 		"on_update": "thunder_desk.table_logger.log_company_update",
 		"after_insert": "thunder_desk.table_logger.log_company_insert",

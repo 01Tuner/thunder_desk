@@ -1,0 +1,193 @@
+{
+ "doctype": "DocType",
+ "name": "Letter Head Designer",
+ "module": "Thunder Desk",
+ "autoname": "field:design_name",
+ "naming_rule": "By fieldname",
+ "engine": "InnoDB",
+ "make_attachments_public": 1,
+ "track_changes": 1,
+ "search_fields": "company_name_en,company_name_ar",
+ "field_order": [
+  "design_name",
+  "design_column",
+  "selected_letter_head",
+  "templates_section",
+  "template_style",
+  "template_gallery",
+  "company_section",
+  "company_name_en",
+  "company_name_ar",
+  "tagline",
+  "company_address",
+  "company_column",
+  "vat_number",
+  "cr_number",
+  "phone",
+  "email",
+  "website",
+  "appearance_section",
+  "logo",
+  "logo_size",
+  "appearance_column",
+  "primary_color",
+  "accent_color",
+  "show_watermark",
+  "watermark_opacity"
+ ],
+ "fields": [
+  {
+   "fieldname": "design_name",
+   "label": "Design Name",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "design_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "selected_letter_head",
+   "label": "Letter Head",
+   "fieldtype": "Link",
+   "options": "Letter Head",
+   "description": "Save updates the selected Letter Head. Leave this empty to create one with the Design Name.",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "templates_section",
+   "label": "Design Template",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "template_style",
+   "label": "Template",
+   "fieldtype": "Select",
+   "reqd": 1,
+   "default": "Diagonal Ribbon",
+   "in_list_view": 1,
+   "options": "Diagonal Ribbon\nSplit Minimal\nBilingual Classic\nTop Accent Bar\nGeometric Corner\nFramed Executive\nSide Accent Strip\nDark Executive\nDouble Rule\nCentered Crest\nSplit Banner\nOffset Frame\nTally Style"
+  },
+  {
+   "fieldname": "template_gallery",
+   "fieldtype": "HTML"
+  },
+  {
+   "fieldname": "company_section",
+   "label": "Company Details",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "company_name_en",
+   "label": "Company Name in English",
+   "fieldtype": "Data",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company_name_ar",
+   "label": "Company Name in Arabic",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "tagline",
+   "label": "Tagline",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "company_address",
+   "label": "Address",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "company_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "vat_number",
+   "label": "VAT Number",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "cr_number",
+   "label": "Commercial Registration Number",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "phone",
+   "label": "Phone",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "email",
+   "label": "Email",
+   "fieldtype": "Data",
+   "options": "Email"
+  },
+  {
+   "fieldname": "website",
+   "label": "Website",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "appearance_section",
+   "label": "Appearance",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "logo",
+   "label": "Company Logo",
+   "fieldtype": "Attach Image",
+   "description": "Upload a public image so it can appear on printed documents."
+  },
+  {
+   "fieldname": "logo_size",
+   "label": "Logo Size (px)",
+   "fieldtype": "Int",
+   "default": "62",
+   "description": "36 to 120 px"
+  },
+  {
+   "fieldname": "appearance_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "primary_color",
+   "label": "Primary Color",
+   "fieldtype": "Color",
+   "default": "#1b365d"
+  },
+  {
+   "fieldname": "accent_color",
+   "label": "Accent Color",
+   "fieldtype": "Color",
+   "default": "#2563eb"
+  },
+  {
+   "fieldname": "show_watermark",
+   "label": "Show Logo Watermark",
+   "fieldtype": "Check",
+   "default": "0"
+  },
+  {
+   "fieldname": "watermark_opacity",
+   "label": "Watermark Opacity (%)",
+   "fieldtype": "Int",
+   "default": "7",
+   "depends_on": "show_watermark",
+   "description": "3 to 20 percent"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}
