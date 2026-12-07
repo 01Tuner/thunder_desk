@@ -164,8 +164,17 @@ doc_events = {
         "on_submit": "thunder_desk.api.update_item_selling_price"
     },
     "Item": {
-        "validate": "thunder_desk.api.validate_allowed_companies",
-        "before_insert": "thunder_desk.api.set_default_allowed_company"
+        "onload": "thunder_desk.alternative_item.load_item_alternative_items",
+        "validate": [
+            "thunder_desk.api.validate_allowed_companies",
+            "thunder_desk.alternative_item.validate_item_alternative_items",
+        ],
+        "before_insert": "thunder_desk.api.set_default_allowed_company",
+        "on_update": "thunder_desk.alternative_item.sync_item_alternative_items",
+    },
+    "Item Alternative": {
+        "on_update": "thunder_desk.alternative_item.sync_item_from_item_alternative",
+        "after_delete": "thunder_desk.alternative_item.remove_item_from_item_alternative",
     },
     "Customer": {
         "validate": "thunder_desk.api.validate_allowed_companies",

@@ -8,7 +8,15 @@ frappe.ui.form.on('Item', {
     manage_image: function (frm) {
         toggle_image_section(frm);
     },
+    setup: function (frm) {
+        set_alternative_item_query(frm);
+    },
+    allow_alternative_item: function (frm) {
+        set_alternative_item_query(frm);
+    },
     refresh: function (frm) {
+        set_alternative_item_query(frm);
+
         // Handle image section visibility
         toggle_image_section(frm);
 
@@ -35,6 +43,66 @@ frappe.ui.form.on('Item', {
         }
     },
 });
+
+frappe.ui.form.on('Alternative Item', {
+    alternative_item_code: function (frm, cdt, cdn) {
+        const row = locals[cdt][cdn];
+        if (!row || !row.alternative_item_code) {
+            return;
+        }
+
+        const current_item = frm.doc.item_code || (!frm.doc.__islocal ? frm.doc.name : null);
+        if (current_item && row.alternative_item_code === current_item) {
+            frappe.model.set_value(cdt, cdn, {
+                alternative_item_code: '',
+                alternative_item_name: ''
+            });
+            frappe.msgprint(__('Alternative item cannot be the same as {0}', [current_item]));
+            return;
+        }
+
+        const duplicate = (frm.doc.alternative_items || []).some(
+            (r) => r.name !== cdn && r.alternative_item_code === row.alternative_item_code
+        );
+        if (duplicate) {
+            const duplicate_code = row.alternative_item_code;
+            frappe.model.set_value(cdt, cdn, {
+                alternative_item_code: '',
+                alternative_item_name: ''
+            });
+            frappe.msgprint(__('Item {0} is already added in Alternative Items', [duplicate_code]));
+        }
+    }
+});
+
+function set_alternative_item_query(frm) {
+    if (!frm.fields_dict.alternative_items?.grid?.get_field('alternative_item_code')) {
+        return;
+    }
+
+    frm.set_query('alternative_item_code', 'alternative_items', function (doc, cdt, cdn) {
+        const excluded_items = (doc.alternative_items || [])
+            .filter((row) => row.alternative_item_code && row.name !== cdn)
+            .map((row) => row.alternative_item_code);
+
+        if (doc.item_code && !excluded_items.includes(doc.item_code)) {
+            excluded_items.push(doc.item_code);
+        }
+        if (doc.name && !doc.__islocal && !excluded_items.includes(doc.name)) {
+            excluded_items.push(doc.name);
+        }
+
+        const filters = {};
+        if (excluded_items.length) {
+            filters.name = ['not in', excluded_items];
+        }
+
+        return {
+            query: 'erpnext.controllers.queries.item_query',
+            filters
+        };
+    });
+}
 
 function toggle_image_section(frm) {
     if (!frm.custom_image_section) {

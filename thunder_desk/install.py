@@ -12,6 +12,7 @@ from thunder_desk.patches import (
 )
 
 # import custom purchase invoice
+from thunder_desk.alternative_item import sync_all_item_alternatives
 from thunder_desk.custom.setup import setup_custom_fields
 from thunder_desk.setup.seed_menu import seed_menus
 
@@ -21,6 +22,7 @@ def after_install():
 	thunder_desk_system_config.execute()
 	update_sar_currency_symbol.execute()
 	setup_custom_fields()
+	sync_all_item_alternatives()
 	add_payment_modes.execute()
 	add_print_headings.execute()
 	remove_report_total.execute()
@@ -29,4 +31,5 @@ def after_install():
 
 def after_migrate():
 	setup_custom_fields()
+	sync_all_item_alternatives()
 	seed_menus()
